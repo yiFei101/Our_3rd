@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Our Anniversary</title>
+
+<!-- ============================================================
+     HOW TO MAKE THIS YOURS
+     Scroll to the CONFIG block in the <script> at the very
+     bottom of this file. Everything you can change is there,
+     with comments. Photos, names, dates, reasons, timeline,
+     quiz, wheel, songs, map, letter, secrets — all editable. 💌
+   ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="glow"></div>
+<div id="stars"></div>
+<div id="petals"></div>
+<canvas id="confetti"></canvas>
+
+<div id="secretHeart" title="psst…">♥</div>
+<div id="secretModal"><div class="box">
+  <div class="ttl" id="secretTitle"></div>
+  <p id="secretText"></p>
+  <img id="secretImg" alt="" style="display:none">
+  <button class="btn btn-yes close" id="secretClose">Aww, close</button>
+</div></div>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="envelope">
+    <div class="seal">♥</div>
+    <div class="intro-kicker">A little something for you</div>
+    <h1 class="intro-title">Happy Anniversary<em id="introName">my love</em></h1>
+    <p class="intro-sub">Are you ready to take a little walk down memory lane?</p>
+    <div class="yesno">
+      <button class="btn btn-yes" id="yesBtn">Yes, always 💕</button>
+      <button class="btn btn-no" id="noBtn">Not yet</button>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="eyebrow">Celebrating us</div>
+    <h1 id="heroNames">You <span class="amp">&amp;</span> Me</h1>
+    <div class="since" id="heroSince"></div>
+    <div class="scrolldown">scroll ↓</div>
+  </section>
+
+  <!-- COUNTER + NEXT COUNTDOWN -->
+  <section class="reveal">
+    <div class="eyebrow">Every moment counted</div>
+    <h2 class="display">We've been us for…</h2>
+    <div class="counter-wrap">
+      <div class="unit"><div class="num" id="d">0</div><div class="lbl">Days</div></div>
+      <div class="unit"><div class="num" id="h">0</div><div class="lbl">Hours</div></div>
+      <div class="unit"><div class="num" id="m">0</div><div class="lbl">Minutes</div></div>
+      <div class="unit"><div class="num" id="s">0</div><div class="lbl">Seconds</div></div>
+    </div>
+    <div class="next-card">
+      <div class="t" id="nextLabel"></div>
+      <div class="big" id="nextValue"></div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="reveal">
+    <div class="eyebrow">How we got here</div>
+    <h2 class="display">Our story, moment by moment</h2>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- THEN VS NOW -->
+  <section class="reveal">
+    <div class="eyebrow">Then &amp; now</div>
+    <h2 class="display">Look how far we've come</h2>
+    <div class="compare" id="compare">
+      <div class="cmp-tag l">Then</div>
+      <div class="cmp-tag r">Now</div>
+      <div class="cmp-handle"></div>
+    </div>
+    <p class="lede">Drag the handle to slide between then and now.</p>
+  </section>
+
+  <!-- REASONS -->
+  <section class="reveal">
+    <div class="eyebrow">If you're wondering</div>
+    <h2 class="display">Reasons I love you</h2>
+    <div class="reasons">
+      <div class="reason-card" id="reasonCard"></div>
+      <div class="reason-meta" id="reasonMeta"></div>
+      <button class="btn btn-yes reason-btn" id="reasonBtn">Reveal the next one ♥</button>
+    </div>
+  </section>
+
+  <!-- SCRATCH -->
+  <section class="reveal">
+    <div class="eyebrow">A little secret</div>
+    <h2 class="display">Scratch to reveal</h2>
+    <div class="scratch-wrap">
+      <div class="scratch" id="scratch">
+        <div class="msg" id="scratchMsg"></div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+      <p class="scratch-hint">Use your finger or mouse to scratch it off ✨</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="reveal">
+    <div class="eyebrow">Just for fun</div>
+    <h2 class="display">How well do we know us?</h2>
+    <div class="quiz" id="quiz"></div>
+  </section>
+
+  <!-- WHEEL -->
+  <section class="reveal">
+    <div class="eyebrow">For our next date</div>
+    <h2 class="display">Spin for a surprise</h2>
+    <div class="wheel-wrap">
+      <div class="wheel-stage"><canvas id="wheel" width="600" height="600"></canvas></div>
+      <button class="btn btn-yes" id="spinBtn">Spin the wheel</button>
+      <div class="wheel-out" id="wheelOut"></div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="reveal">
+    <div class="eyebrow">Where it began</div>
+    <h2 class="display">Our place on the map</h2>
+    <div class="map-wrap" id="mapWrap"></div>
+    <p class="map-note" id="mapNote"></p>
+  </section>
+
+  <!-- LETTER -->
+  <section class="reveal">
+    <div class="eyebrow">From my heart</div>
+    <h2 class="display">A letter for you</h2>
+    <div class="letter">
+      <div class="to" id="letterTo"></div>
+      <div class="body" id="letterBody"></div>
+      <div class="sign" id="letterSign"></div>
+    </div>
+  </section>
+
+  <!-- FINAL QUESTION -->
+  <section class="reveal final">
+    <div class="eyebrow">One more thing</div>
+    <div class="q" id="finalQ"></div>
+    <button class="btn btn-yes" id="finalBtn" style="margin-top:18px">Open it ♥</button>
+    <div class="reveal-box" id="finalReveal"></div>
+  </section>
+
+  <!-- CERTIFICATE -->
+  <section class="reveal">
+    <div class="eyebrow">A keepsake</div>
+    <h2 class="display">Our certificate of love</h2>
+    <div class="cert-wrap"><canvas id="certCanvas"></canvas></div>
+    <div style="text-align:center;margin-top:22px"><button class="btn btn-yes" id="certDownload">Download our certificate</button></div>
+  </section>
+
+  <!-- PRINTABLE QR CARD -->
+  <section class="reveal" id="qrSection">
+    <div class="eyebrow">Take us with you</div>
+    <h2 class="display">A little card to keep</h2>
+    <div class="printcard" id="printcard">
+      <div class="pc-inner">
+        <div class="pc-title">Happy Anniversary</div>
+        <img id="qrImg" alt="QR code">
+        <div class="pc-msg" id="pcMsg"></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:22px"><button class="btn btn-yes" id="printBtn">Print this card</button></div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing reveal">
+    <div class="big">I love you<span class="heartbeat" style="color:var(--rose);"> ♥</span></div>
+    <p id="closingLine"></p>
+  </section>
+
+</main>
+
+<button id="music" title="Play / pause music">♪</button>
+
+<script src="script.js"></script>
+</body>
+</html>
